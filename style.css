@@ -1,0 +1,153 @@
+/* The 1365 × 2048 Illustrator reference defines the desktop geometry. */
+:root {
+  color-scheme: dark;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Meiryo", sans-serif;
+  background: #102720;
+  color: #f6f6f0;
+  --art: url("assets/bg-main.webp");
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-nav { display: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.atelier {
+  position: relative;
+  width: 100%;
+  max-width: 1365px;
+  margin-inline: auto;
+  container-type: inline-size;
+  background: var(--art) center / 100% 100% no-repeat;
+  aspect-ratio: 1024 / 1536;
+}
+.hero, .shelf, .about { position: absolute; width: 100%; }
+.hero { top: 0; left: 0; height: 31.55%; }
+.catchcopy {
+  position: absolute; top: 65.3%; width: 100%;
+  margin: 0; text-align: center; font-size: 3.3cqw;
+  font-weight: 400; line-height: 1.3;
+}
+.shelf { top: 31.55%; left: 0; height: 35.72%; }
+.products { list-style: none; margin: 0; padding: 0; }
+.product {
+  position: absolute; top: 9.6%; width: 20.51%; aspect-ratio: 1;
+}
+.product.free { left: 9.45%; }
+.product.complete { left: 40.44%; }
+.product.business { left: 70.33%; }
+.product a { display: block; width: 100%; height: 100%; transition: filter 150ms; }
+.product img { display: block; width: 100%; height: auto; }
+.product a:hover { filter: brightness(1.12); }
+.product a:focus-visible { outline: 3px solid #f2d3e2; outline-offset: 4px; }
+.about {
+  top: 71.25%; left: 0; padding-inline: 5%; text-align: center;
+  font-size: 2.35cqw; font-weight: 400; letter-spacing: 0.015em;
+  line-height: 1.28;
+}
+.about h2 { font-size: 3.3cqw; font-weight: 400; margin: 0 0 2.3cqw; }
+.brand-name { margin-left: 1em; }
+.about p { margin: 0 0 2.65cqw; }
+.desk { display: none; }
+@media (min-width: 641px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 56px;
+    background: #102720;
+    font-size: 15px;
+    letter-spacing: 0.045em;
+  }
+  .site-nav a {
+    color: inherit;
+    text-decoration: none;
+    padding-block: 10px;
+  }
+  .site-nav a:hover { color: #e9b8cc; }
+  .site-nav a:focus-visible { outline: 2px solid #f2d3e2; outline-offset: 4px; }
+  .nav-brand { font-size: 16px; }
+  /* Logo is part of the original background, so scale the entire composition
+     proportionally rather than modifying the supplied artwork. */
+  .atelier { max-width: 1000px; }
+  .catchcopy { font-size: clamp(20px, 2.9cqw, 29px); }
+  .about {
+    font-size: clamp(14px, 1.8cqw, 18px);
+    line-height: 1.6;
+    scroll-margin-top: 24px;
+  }
+  .about h2 { font-size: clamp(22px, 2.6cqw, 26px); margin-bottom: 2cqw; }
+  .about p { margin-bottom: 1.8cqw; }
+}
+/* Extend only the exposed desktop margins. The original photo is reused as
+   a cropped light-and-texture layer; the shelf, lettering and desk are masked. */
+@media (min-width: 1001px) {
+  body {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 0% 22%, #29453a 0%, transparent 38%),
+      radial-gradient(ellipse at 100% 22%, #29453a 0%, transparent 38%),
+      radial-gradient(ellipse at 0% 80%, #223e32 0%, transparent 35%),
+      radial-gradient(ellipse at 100% 80%, #223e32 0%, transparent 35%),
+      #142e25;
+  }
+  body::before, body::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 56px;
+    height: 1500px;
+    width: calc((100% - 1000px) / 2);
+    pointer-events: none;
+    background-image: var(--art);
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: max(1000px, calc((100vw - 1000px) * 2.3)) 1500px;
+    /* Keep the dappled light above and below the shelf, not the shelf itself. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 31%, transparent 68%, #000 73%, #000 91%, transparent 95%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 31%, transparent 68%, #000 73%, #000 91%, transparent 95%);
+  }
+  body::before {
+    left: 0;
+    opacity: .38;
+  }
+  body::after {
+    right: 0;
+    opacity: .38;
+  }
+}
+@media (max-width: 640px) {
+  .atelier { aspect-ratio: auto; background: #19382d; }
+  .hero, .shelf, .about { position: relative; top: auto; left: auto; height: auto; }
+  .hero {
+    height: 47.2cqw;
+    background: var(--art) center top / 100% auto no-repeat;
+  }
+  .catchcopy { top: 66%; font-size: clamp(18px, 4.3cqw, 26px); }
+  .shelf { padding: 0 5%; background: #142e25; }
+  .products { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+  .product {
+    position: relative; inset: auto !important; width: 100%;
+    aspect-ratio: 330 / 277;
+    background: var(--art) 2.45% 38.53% / 310.303% auto no-repeat;
+  }
+  .product a { position: absolute; bottom: 4.9%; left: 17.1%; width: 65.8%; height: auto; }
+  .about {
+    background: #19382d;
+    padding: 36px 6% 25px; font-size: 15px; line-height: 1.85;
+    letter-spacing: 0; overflow-wrap: anywhere;
+  }
+  .about h2 { font-size: 23px; margin: 0 0 24px; line-height: 1.5; }
+  .brand-name { display: block; margin: 0; }
+  .about p { margin: 0 0 20px; }
+  .about p:last-child { margin: 0; }
+  .desktop-break { display: none; }
+  .desk {
+    display: block; height: 26cqw;
+    background: var(--art) center bottom / 100% auto no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .product a { transition: none; } }
