@@ -182,3 +182,78 @@ body { margin: 0; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .product a { transition: none; } }
+
+/* A transparent measuring area, never an overlay on the product links.
+   The upper row occupies the first half of the existing two-row shelf. */
+.concept-zone {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 1.8%;
+  right: 1.8%;
+  height: 50%;
+}
+/* Quiet, non-modal preview: never intercept a product click. */
+.font-concept {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  color-scheme: light;
+  color: #34443e;
+  background: #f8f4e8;
+  width: min(420px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  border: 1px solid #d8d0ba;
+  border-radius: 7px;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 12px 38px rgba(7, 23, 16, .32);
+}
+.font-concept[hidden] { display: none; }
+.font-concept:not([hidden]) { animation: concept-appear 240ms ease-out both; }
+.concept-paper { position: relative; padding: 24px 28px 25px; }
+.concept-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #495c59;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.concept-close:hover { background: rgba(73, 92, 89, .08); }
+.concept-close:focus-visible { outline: 2px solid #8b805a; outline-offset: -4px; }
+.concept-font {
+  margin: 0 0 10px;
+  padding-right: 30px;
+  font-size: 13px;
+  letter-spacing: .12em;
+  color: #495c59;
+}
+.font-concept h2 {
+  font-size: clamp(18px, 4.8vw, 21px);
+  font-weight: 500;
+  margin: 0 0 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.concept-copy { font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
+.concept-copy p { margin: 0 0 .8em; }
+.concept-copy p:last-child { margin-bottom: 0; }
+@keyframes concept-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 640px) {
+  .concept-zone { display: none; }
+  .concept-paper { padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .font-concept:not([hidden]) { animation: none; }
+}

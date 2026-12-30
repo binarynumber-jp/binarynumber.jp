@@ -24,6 +24,7 @@
   <meta name="twitter:description" content="作り続ける。フォントやデジタル素材を制作する個人のクリエイティブブランド。">
   <meta name="twitter:image" content="https://binarynumber.jp/assets/ogp.jpg">
   <link rel="stylesheet" href="style.css">
+  <script src="concept.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,19 +52,20 @@
     </header>
     <section class="shelf" aria-labelledby="products-heading">
       <h2 class="sr-only" id="products-heading">チョークで書いたようなフォント BN Chalk</h2>
+      <div class="concept-zone" data-concept-zone="concept-bnchalk" aria-hidden="true"></div>
       <ul class="products">
-        <li class="product free">
-          <a href="https://binarynumber.booth.pm/items/9422045" target="_blank" rel="noopener noreferrer" aria-label="BN Chalk 教育用漢字無料版（個人・法人問わず商用利用可） BOOTH商品ページ">
+        <li class="product free" data-concept-for="concept-bnchalk">
+          <a href="https://binarynumber.booth.pm/items/9422045" target="_blank" rel="noopener noreferrer" aria-describedby="concept-bnchalk-copy" aria-label="BN Chalk 教育用漢字無料版（個人・法人問わず商用利用可） BOOTH商品ページ">
             <img src="assets/bnchalk-free.webp" width="500" height="500" alt="チョークで書いたようなフォント 教育用漢字無料版 個人・法人問わず商用利用可">
           </a>
         </li>
-        <li class="product complete">
-          <a href="https://binarynumber.booth.pm/items/9422160" target="_blank" rel="noopener noreferrer" aria-label="BN Chalk コンプリート版（個人・個人事業主向け商用利用可） BOOTH商品ページ">
+        <li class="product complete" data-concept-for="concept-bnchalk">
+          <a href="https://binarynumber.booth.pm/items/9422160" target="_blank" rel="noopener noreferrer" aria-describedby="concept-bnchalk-copy" aria-label="BN Chalk コンプリート版（個人・個人事業主向け商用利用可） BOOTH商品ページ">
             <img src="assets/bnchalk-complete.webp" width="500" height="500" alt="チョークで書いたようなフォント コンプリート版 個人・個人事業主向け商用利用可">
           </a>
         </li>
-        <li class="product business">
-          <a href="https://binarynumber.booth.pm/" target="_blank" rel="noopener noreferrer" aria-label="BN Chalk 法人用コンプリート版 2027年3月上旬発売予定 BOOTHショップ">
+        <li class="product business" data-concept-for="concept-bnchalk">
+          <a href="https://binarynumber.booth.pm/" target="_blank" rel="noopener noreferrer" aria-describedby="concept-bnchalk-copy" aria-label="BN Chalk 法人用コンプリート版 2027年3月上旬発売予定 BOOTHショップ">
             <img src="assets/bnchalk-business.webp" width="500" height="500" alt="2027年3月上旬発売予定 チョークで書いたようなフォント 法人用コンプリート版 法人・団体向け商用利用可">
           </a>
         </li>
@@ -77,5 +79,17 @@
     </section>
     <div class="desk" aria-hidden="true"></div>
   </main>
+  <aside class="font-concept" id="concept-bnchalk" aria-labelledby="concept-bnchalk-title" hidden>
+    <div class="concept-paper">
+      <button type="button" class="concept-close" aria-label="閉じる">×</button>
+      <p class="concept-font">BN Chalk</p>
+      <h2 id="concept-bnchalk-title">黒板に、ことばを綴るように。</h2>
+      <div class="concept-copy" id="concept-bnchalk-copy">
+        <p>黒板にチョークで書かれた文字の、懐かしく温かな表情。</p>
+        <p>手書きならではの揺らぎや、かすれを大切に。</p>
+        <p>2009年から少しずつ育ててきた書体です。</p>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>
